@@ -1,0 +1,11 @@
+﻿const express = require("express");
+const { listSessions, getSession, createSession, updateSession } = require("../controllers/counselingController");
+const { protect } = require("../middleware/authMiddleware");
+const { requireAdminOrCounselor } = require("../middleware/roleMiddleware");
+const router = express.Router();
+router.use(protect);
+router.get("/", listSessions);
+router.get("/:id", getSession);
+router.post("/", requireAdminOrCounselor, createSession);
+router.put("/:id", requireAdminOrCounselor, updateSession);
+module.exports = router;

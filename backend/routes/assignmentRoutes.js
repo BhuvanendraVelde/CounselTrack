@@ -1,0 +1,10 @@
+﻿const express = require("express");
+const { listAssignments, assignStudents, reassignStudent } = require("../controllers/assignmentController");
+const { protect } = require("../middleware/authMiddleware");
+const { requireAdmin } = require("../middleware/roleMiddleware");
+const router = express.Router();
+router.use(protect, requireAdmin);
+router.get("/", listAssignments);
+router.post("/", assignStudents);
+router.put("/:studentId", reassignStudent);
+module.exports = router;

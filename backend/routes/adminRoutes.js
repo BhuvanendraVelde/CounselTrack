@@ -1,0 +1,12 @@
+﻿const express = require("express");
+const { getDashboard, recentAppointments, recentAttendance, recentCounseling, snapshot } = require("../controllers/adminController");
+const { protect } = require("../middleware/authMiddleware");
+const { requireAdmin } = require("../middleware/roleMiddleware");
+const router = express.Router();
+router.use(protect, requireAdmin);
+router.get("/dashboard", getDashboard);
+router.get("/dashboard/recent-appointments", recentAppointments);
+router.get("/dashboard/recent-attendance", recentAttendance);
+router.get("/dashboard/recent-counseling", recentCounseling);
+router.get("/dashboard/snapshot", snapshot);
+module.exports = router;

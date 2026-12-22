@@ -1,0 +1,15 @@
+﻿const express = require("express");
+const { listStudents, getStudent, createStudent, updateStudent, deleteStudent, resetPassword, importStudents } = require("../controllers/studentController");
+const { protect } = require("../middleware/authMiddleware");
+const { requireAdmin } = require("../middleware/roleMiddleware");
+const { uploadExcel } = require("../middleware/uploadMiddleware");
+const router = express.Router();
+router.use(protect, requireAdmin);
+router.get("/", listStudents);
+router.post("/import", uploadExcel, importStudents);
+router.post("/", createStudent);
+router.get("/:id", getStudent);
+router.put("/:id", updateStudent);
+router.delete("/:id", deleteStudent);
+router.patch("/:id/reset-password", resetPassword);
+module.exports = router;

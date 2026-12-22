@@ -1,0 +1,15 @@
+﻿const express = require("express");
+const { listAttendance, getAttendance, getStudentAttendance, createAttendance, importAttendance, attendanceReport, absentToday } = require("../controllers/attendanceController");
+const { protect } = require("../middleware/authMiddleware");
+const { requireAdmin, requireAdminOrCounselor } = require("../middleware/roleMiddleware");
+const { uploadExcel } = require("../middleware/uploadMiddleware");
+const router = express.Router();
+router.use(protect);
+router.get("/report", requireAdmin, attendanceReport);
+router.get("/absent-today", requireAdminOrCounselor, absentToday);
+router.post("/import", requireAdmin, uploadExcel, importAttendance);
+router.get("/student/:studentId", requireAdminOrCounselor, getStudentAttendance);
+router.get("/", requireAdmin, listAttendance);
+router.post("/", requireAdmin, createAttendance);
+router.get("/:id", requireAdmin, getAttendance);
+module.exports = router;

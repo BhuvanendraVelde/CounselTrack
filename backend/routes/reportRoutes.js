@@ -1,0 +1,13 @@
+﻿const express = require("express");
+const { attendanceReport, counselingReport, appointmentReport, feedbackReport, counselorReport, departmentReport } = require("../controllers/reportController");
+const { protect } = require("../middleware/authMiddleware");
+const { requireAdmin } = require("../middleware/roleMiddleware");
+const router = express.Router();
+router.use(protect, requireAdmin);
+router.get("/attendance", attendanceReport);
+router.get("/counseling", counselingReport);
+router.get("/appointments", appointmentReport);
+router.get("/feedback", feedbackReport);
+router.get("/counselors", counselorReport);
+router.get("/department", departmentReport);
+module.exports = router;

@@ -1,0 +1,12 @@
+﻿const express = require("express");
+const { counselorDashboard, counselorStudents, counselingNeeded, absentToday, counselorAppointments } = require("../controllers/counselorPortalController");
+const { protect } = require("../middleware/authMiddleware");
+const { requireCounselor } = require("../middleware/roleMiddleware");
+const router = express.Router();
+router.use(protect, requireCounselor);
+router.get("/dashboard", counselorDashboard);
+router.get("/students", counselorStudents);
+router.get("/students/counseling-needed", counselingNeeded);
+router.get("/absent-today", absentToday);
+router.get("/appointments", counselorAppointments);
+module.exports = router;

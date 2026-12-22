@@ -1,0 +1,13 @@
+﻿const express = require("express");
+const { listFeedback, getFeedback, createFeedback, markReviewed, markAllReviewed, summary } = require("../controllers/feedbackController");
+const { protect } = require("../middleware/authMiddleware");
+const { requireAdmin, requireStudent } = require("../middleware/roleMiddleware");
+const router = express.Router();
+router.use(protect);
+router.get("/summary", summary);
+router.patch("/read-all", requireAdmin, markAllReviewed);
+router.get("/", listFeedback);
+router.post("/", requireStudent, createFeedback);
+router.get("/:id", getFeedback);
+router.patch("/:id/review", requireAdmin, markReviewed);
+module.exports = router;
